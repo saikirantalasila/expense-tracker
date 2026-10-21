@@ -5,42 +5,30 @@ A responsive React-based expense tracking application that allows users to add, 
 ## Features
 
 - Add and manage expenses
-
 - Edit existing expenses
-
 - Delete expenses with confirmation
-
 - Filter expenses by category, month, and year
-
 - Search expenses by title
-
 - Sort expenses by amount and date
-
+- Clear all filters and search with one click
 - Persist expense data using localStorage
-
 - View total expense summary
-
 - Expense reports with charts
-
+- Export currently displayed expenses to CSV
 - Responsive design for desktop and mobile
-
 - Frontend login interface
 
 ## Tech Stack
 
 - React.js
-
 - React Router
-
 - JavaScript (ES6+)
-
 - CSS3
-
 - Recharts
-
 - Lucide React
-
 - Vite
+- Browser localStorage
+- Git and GitHub
 
 ## Application Overview
 
@@ -48,7 +36,11 @@ The Expense Tracker is designed to provide a simple way to manage daily expenses
 
 Users can add new expenses by entering the title, amount, date, and category. Existing expenses can be edited or deleted, with a confirmation step before deletion.
 
-The dashboard provides filtering options by category, month, and year, along with search and sorting functionality for easier expense management. Expense data is persisted using browser localStorage, so data remains available after refreshing the page.
+The dashboard provides filtering options by category, month, and year, along with search and sorting functionality for easier expense management. Users can clear all active filters and search terms with one click.
+
+The CSV export feature allows users to download currently displayed expenses as a CSV file. The exported data reflects the results after applying search, filters, and sorting, making it easier to analyze expenses in spreadsheet applications.
+
+Expense data is persisted using browser localStorage, so data remains available after refreshing the page.
 
 The Reports section presents expense data through visual charts for easier analysis.
 
@@ -59,7 +51,6 @@ The Reports section presents expense data through visual charts for easier analy
 Make sure you have the following installed on your system:
 
 - Node.js
-
 - npm
 
 ### Installation
@@ -67,13 +58,11 @@ Make sure you have the following installed on your system:
 Clone the repository and install the project dependencies:
 
 ```bash
-
 git clone https://github.com/saikirantalasila/expense-tracker.git
 
 cd expense-tracker
 
 npm install
-
 ```
 
 ### Running the Project
@@ -81,16 +70,28 @@ npm install
 Start the development server:
 
 ```bash
-
 npm run dev
-
 ```
 
 The application will be available at the local development URL provided by Vite.
 
+### Code Quality Checks
+
+Run ESLint to check the code:
+
+```bash
+npm run lint
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
 ## Project Structure
 
-```
+```text
 ├── 📁 public
 │   ├── 🖼️ favicon.svg
 │   └── 🖼️ icons.svg
@@ -150,7 +151,7 @@ The application will be available at the local development URL provided by Vite.
 ├── 🌐 index.html
 ├── ⚙️ package-lock.json
 ├── ⚙️ package.json
-└── 📄 vite.config.js
+└── ⚙️ vite.config.js
 ```
 
 ## Screenshots
@@ -174,15 +175,32 @@ The application will be available at the local development URL provided by Vite.
 ## Current Limitations
 
 - Authentication is currently implemented as a frontend demo interface and does not provide real user authentication.
+- Expense data is stored in browser localStorage rather than a backend database.
+- Data stored in localStorage is browser-specific and is not automatically synchronized across devices.
 
 ## Future Improvements
 
 - Add backend and database integration
-
 - Implement secure user authentication
-
 - Add advanced expense analytics and reporting
-
 - Improve responsive design across mobile, tablet, and desktop
+- Add automated tests
 
-- Add data export functionality
+## Learning Outcomes
+
+Through this project, I practiced:
+
+- Building reusable React components
+- Managing application state and handling events
+- Implementing search, filtering, and sorting
+- Working with React Router
+- Creating data visualizations using Recharts
+- Persisting data using localStorage
+- Generating and downloading CSV files using JavaScript Blob and browser APIs
+- Maintaining consistent styling and validating code with ESLint
+
+## Author
+
+**Sai Kiran Talasila**
+
+- GitHub: [saikirantalasila](https://github.com/saikirantalasila)

@@ -30,6 +30,37 @@ const Dashboard = ({
     setSearchTerm("");
     setSortOption("");
   };
+  const handleExportCsv = () => {
+    if (expenses.length === 0) {
+      alert("No expenses available to export!");
+      return;
+    }
+    const headers = ["Title", "Amount", "Category", "Date"];
+    const rows = expenses.map((expense) => [
+      expense.title,
+      expense.amount,
+      expense.category,
+      expense.date,
+    ]);
+    const csvContent = [headers, ...rows]
+      .map((row) => row.join(","))
+      .join("\n");
+
+    const blob = new Blob(["\uFEFF" + csvContent], {
+      type: "text/csv;charset=utf-8;",
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "expense-reports.csv";
+    link.click();
+
+    setTimeout(() => {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  };
   return (
     <div className="dashboard">
       <h1 className="dashboard-title">Dashboard</h1>
@@ -76,6 +107,13 @@ const Dashboard = ({
           onClick={handleClearAll}
         >
           Clear All
+        </button>
+        <button
+          type="button"
+          className="export-csv-btn"
+          onClick={handleExportCsv}
+        >
+          Export CSV
         </button>
       </div>
       <ExpenseForm
