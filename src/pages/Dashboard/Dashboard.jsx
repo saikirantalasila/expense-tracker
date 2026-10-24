@@ -9,6 +9,7 @@ const Dashboard = ({
   totalExpenses,
   onAddExpense,
   onDeleteExpense,
+  onDeleteAllExpenses,
   onEditExpense,
   editingExpense,
   selectedCategory,
@@ -114,6 +115,14 @@ const Dashboard = ({
           onClick={handleExportCsv}
         >
           Export CSV
+        </button>
+        <button
+          type="button"
+          className="delete-all-btn"
+          onClick={onDeleteAllExpenses}
+          disabled={totalExpenses.length === 0}
+        >
+          Delete All Expenses
         </button>
       </div>
       <ExpenseForm

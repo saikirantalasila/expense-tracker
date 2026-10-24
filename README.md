@@ -7,6 +7,8 @@ A responsive React-based expense tracking application that allows users to add, 
 - Add and manage expenses
 - Edit existing expenses
 - Delete expenses with confirmation
+- Delete all expenses with a confirmation prompt
+- Disable Delete All button when no expenses are available
 - Filter expenses by category, month, and year
 - Search expenses by title
 - Sort expenses by amount and date
@@ -37,6 +39,8 @@ The Expense Tracker is designed to provide a simple way to manage daily expenses
 Users can add new expenses by entering the title, amount, date, and category. Existing expenses can be edited or deleted, with a confirmation step before deletion.
 
 The dashboard provides filtering options by category, month, and year, along with search and sorting functionality for easier expense management. Users can clear all active filters and search terms with one click.
+
+The Delete All Expenses feature allows users to delete all expenses after confirming the action. The Delete All button is disabled when no expenses are available.
 
 The CSV export feature allows users to download currently displayed expenses as a CSV file. The exported data reflects the results after applying search, filters, and sorting, making it easier to analyze expenses in spreadsheet applications.
 

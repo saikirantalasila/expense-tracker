@@ -63,6 +63,13 @@ const App = () => {
     setDeleteId(null);
   };
 
+  const handleDeleteAll = () => {
+    const result = window.confirm("Are you sure want to delete all expenses?");
+    if (result) {
+      setExpenses([]);
+    }
+  };
+
   const addExpenseHandler = (expense) => {
     if (editingExpense) {
       setExpenses((prev) =>
@@ -136,6 +143,7 @@ const App = () => {
               totalExpenses={expenses}
               onAddExpense={addExpenseHandler}
               onDeleteExpense={handleDeleteClick}
+              onDeleteAllExpenses={handleDeleteAll}
               onEditExpense={editExpenseHandler}
               editingExpense={editingExpense}
               selectedCategory={selectedCategory}
