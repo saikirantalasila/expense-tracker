@@ -1,0 +1,144 @@
+:root {
+  /* Background Colors */
+  --color-background: #171923;
+  --color-card: #242737;
+
+  /* Primary & Secondary Colors */
+  --color-primary: #8b5cf6;
+  --color-secondary: #3b82f6;
+
+  /* Text Colors */
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #a1a1aa;
+
+  /* Status Colors */
+  --color-success: #22c55e;
+  --color-error: #ef4444;
+
+  /* Spacing System */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  --card-padding: 20px;
+  --page-padding: 24px;
+
+  /* Border Radius System */
+  --border-radius: 12px;
+  /* Button System */
+  --button-padding: 10px 16px;
+  --button-radius: var(--border-radius);
+  --button-font-weight: 600;
+
+  /* Input System */
+  --input-padding: 12px 16px;
+  --input-radius: var(--border-radius);
+  --input-background: var(--color-card);
+  --input-border: rgba(255, 255, 255, 0.12);
+
+  /* Card System */
+  --card-background: var(--color-card);
+  --card-radius: var(--border-radius);
+  --card-border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Button Styles */
+
+.btn {
+  padding: var(--button-padding);
+  border: none;
+  border-radius: var(--button-radius);
+  font-weight: var(--button-font-weight);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-text-primary);
+}
+
+.btn-danger {
+  background-color: var(--color-error);
+  color: var(--color-text-primary);
+}
+
+/* Button Hover */
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* Button Focus */
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Button Disabled */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input Field Styles */
+.form-input {
+  width: 100%;
+  padding: var(--input-padding);
+  background-color: var(--input-background);
+  color: var(--color-text-primary);
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.form-input:focus-visible {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Card Styles */
+.card {
+  background-color: var(--card-background);
+  padding: var(--card-padding);
+  border-radius: var(--card-radius);
+  border: var(--card-border);
+}
+
+/* Responsive Spacing */
+@media (max-width: 767px) {
+  :root {
+    --page-padding: 16px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --page-padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
